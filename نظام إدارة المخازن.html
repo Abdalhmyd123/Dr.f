@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نظام إدارة المخازن</title>
+<meta name="theme-color" content="#17324d">
+<meta name="description" content="نظام عربي متكامل لإدارة المخزون والمواد والحركات والأمانات والتقارير">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="إدارة المخازن">
+<link rel="icon" type="image/svg+xml" href="assets/icons/app-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17324d;--bg:#f3f4f1;--cd:#fff;--tx:#1d2733;--mu:#667180;--ln:#dfe3dd;--ac:#0f766e;--bt:#fff;--wn:#b45309;--bd:#b91c1c;--wb:#fef3c7;--bb:#fee2e2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#0d1b2a;--bg:#111820;--cd:#1a232e;--tx:#e6ebf0;--mu:#93a1b0;--ln:#2b3745;--ac:#2dd4bf;--bt:#06201d;--wn:#fbbf24;--bd:#f87171;--wb:#3a2f10;--bb:#40191a;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font:15px/1.6 Tajawal,Tahoma,Arial,sans-serif;background:var(--bg);color:var(--tx);display:flex;min-height:100vh}
+aside{width:210px;background:var(--ink);color:#fff;padding:18px 12px;position:sticky;top:0;height:100vh;flex:none}
+aside h1{font-size:17px;margin:0 6px 18px}
+aside h1{display:flex;align-items:center;gap:8px}
+aside h1 img{width:34px;height:34px;border-radius:8px;box-shadow:0 3px 12px rgba(0,0,0,.18)}
+aside button{display:block;width:100%;text-align:right;background:none;border:0;color:#cbd5e1;font:inherit;padding:10px 12px;border-radius:8px;cursor:pointer}
+aside button.on{background:rgba(255,255,255,.14);color:#fff;font-weight:700}
+main{flex:1;min-width:0;padding:22px;max-width:1100px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}h2{margin:0;font-size:21px}h3{margin:0 0 10px}
+.b{background:var(--ac);color:var(--bt);border:0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:500;cursor:pointer}.b:disabled{opacity:.5}
+.g{background:none;color:var(--tx);border:1px solid var(--ln)}.s{padding:3px 9px;font-size:13px}.d{background:var(--bd);color:#fff}
+.fl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+input,select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--cd);color:var(--tx);width:100%}
+.fl input,.fl select{width:auto;flex:1;min-width:130px}
+.tw{overflow-x:auto;background:var(--cd);border:1px solid var(--ln);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:640px}th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--ln);white-space:nowrap}
+th{font-size:13px;color:var(--mu);font-weight:500}td.w{white-space:normal;min-width:140px}
+tr.low{background:var(--wb)}tr.x{opacity:.5;text-decoration:line-through}tr.late{background:var(--bb)}
+.tag{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;border:1px solid var(--ln)}.in{color:var(--ac)}.out{color:var(--wn)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:10px;padding:12px 14px}.card b{display:block;font-size:26px}.card span{color:var(--mu);font-size:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pn{background:var(--cd);border:1px solid var(--ln);border-radius:10px;padding:14px;margin-bottom:14px}
+.bars{display:flex;gap:10px;align-items:flex-end;height:120px}.bars div{flex:1;text-align:center;font-size:12px}.bars i{display:inline-block;width:42%;vertical-align:bottom;border-radius:3px 3px 0 0;min-height:2px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:14px;z-index:9}.ov[hidden]{display:none}
+.box{background:var(--cd);border-radius:12px;padding:18px;width:100%;max-width:460px;max-height:90vh;overflow:auto}
+.box label{display:block;margin-bottom:10px;font-size:13px;color:var(--mu)}.ac{display:flex;gap:8px;margin-top:6px}
+#ts{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);padding:10px 18px;border-radius:8px;color:#fff;background:var(--ac);z-index:99}#ts.e{background:var(--bd)}
+#rp{background:var(--cd);border:1px solid var(--ln);border-radius:10px;padding:18px;margin-top:12px}#rp h3{margin:16px 0 6px}
+@media(max-width:800px){body{display:block;padding-bottom:58px}aside{position:fixed;top:auto;bottom:0;right:0;left:0;width:auto;height:auto;display:flex;overflow-x:auto;padding:6px;z-index:5}aside h1{display:none}aside button{width:auto;white-space:nowrap;padding:8px 12px}main{padding:14px}.two{grid-template-columns:1fr}}
+@media print{aside,.hd,.fl,.np{display:none!important}body{display:block;background:#fff;color:#000}#rp{border:0}main{padding:0}}
+</style>
+</head>
+<body>
+<aside id="nv"></aside>
+<main id="pg"></main>
+<div class="ov" id="md" hidden><div class="box" id="bx"></div></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today=()=>new Date().toISOString().slice(0,10);
+const ST=['materials','moves','custody','notes','reports'];
+let DB,S={m:[],t:[],c:[],n:[],r:[]},cur='dash';
+const open=()=>new Promise((res,rej)=>{const q=indexedDB.open('wms-arabic',1);q.onupgradeneeded=()=>ST.forEach(s=>q.result.createObjectStore(s,{keyPath:'id',autoIncrement:true}));q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
+const os=(s,m)=>DB.transaction(s,m).objectStore(s);
+const all=s=>new Promise(r=>{os(s).getAll().onsuccess=e=>r(e.target.result)});
+const put=(s,o)=>new Promise((res,rej)=>{const q=os(s,'readwrite').put(o);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
+const del=(s,id)=>new Promise((res,rej)=>{const q=os(s,'readwrite').delete(id);q.onsuccess=()=>res();q.onerror=()=>rej(q.error)});
+async function load(){[S.m,S.t,S.c,S.n,S.r]=await Promise.all(ST.map(all))}
+const mat=id=>S.m.find(x=>x.id==id);
+const act=()=>S.t.filter(x=>x.st!='ملغاة');
+const sg=x=>x.ty=='وارد'?x.q:-x.q;
+// الرصيد = الافتتاحي + الوارد - الصادر (محسوب من الحركات دائمًا)
+const bal=(id,lt)=>{const m=mat(id);return((!lt||m.da<lt)?+m.open:0)+act().filter(x=>x.mid==id&&(!lt||x.d<lt)).reduce((a,x)=>a+sg(x),0)};
+const ok=(id,list,open)=>{let r=+open;for(const x of list.filter(x=>x.mid==id&&x.st!='ملغاة').sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.id-b.id)){r+=sg(x);if(r<0)return false}return true};
+const toast=(m,e)=>{const t=document.createElement('div');t.id='ts';t.className=e?'e':'';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2600)};
+const dlg=h=>{$('#bx').innerHTML=h;$('#md').hidden=false};const cls=()=>$('#md').hidden=true;
+const ask=(m,fn)=>{dlg(`<h3>تأكيد</h3><p>${m}</p><div class=ac><button class="b d" id=yes>تأكيد</button><button class="b g" onclick=cls()>إلغاء</button></div>`);$('#yes').onclick=async()=>{cls();await fn();await load();go(cur)}};
+function form(t,fs,v,cb){
+ dlg(`<h3>${t}</h3><form id=f>${fs.map(([k,l,ty,o,rq])=>`<label>${l}${ty=='select'?`<select name=${k}>${o.map(x=>Array.isArray(x)?x:[x,x]).map(x=>`<option value="${esc(x[0])}" ${v[k]==x[0]?'selected':''}>${esc(x[1])}</option>`).join('')}</select>`:ty=='textarea'?`<textarea name=${k} ${rq?'required':''}>${esc(v[k])}</textarea>`:`<input name=${k} type=${ty} ${ty=='number'?'step=any min=0':''} value="${esc(v[k])}" ${rq?'required':''}>`}</label>`).join('')}<div class=ac><button class=b>حفظ</button><button type=button class="b g" onclick=cls()>إلغاء</button></div></form>`);
+ $('#f').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('.b');if(b.disabled)return;b.disabled=true;const o=Object.fromEntries(new FormData(e.target));try{const er=await cb(o);if(er){toast(er,1);b.disabled=false;return}cls();await load();go(cur);toast('تم الحفظ بنجاح')}catch(x){toast('حدث خطأ: '+x.message,1);b.disabled=false}}}
+const tbl=(h,rows)=>`<div class=tw><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.length?rows.map(([c,k])=>`<tr class="${k||''}">${c.map(x=>`<td>${x}</td>`).join('')}</tr>`).join(''):`<tr><td colspan=${h.length}>لا توجد بيانات مطابقة</td></tr>`}</table></div>`;
+const num=n=>(+n).toLocaleString('en-US',{maximumFractionDigits:3});
+const ym0=()=>today().slice(0,7);
+const NAV=[['dash','الرئيسية'],['moves','حركة المواد'],['mats','المواد المخزنة'],['cust','الأمانات والعهد'],['notes','الملاحظات'],['rep','التقارير الشهرية']];
+$('#nv').innerHTML='<h1><img src="assets/icons/app-icon.svg" alt=""> <span>نظام إدارة المخازن</span></h1>'+NAV.map(([k,l])=>`<button data-k=${k} onclick="go('${k}')">${l}</button>`).join('');
+const P={},I={};
+function go(p){cur=p;$('#pg').innerHTML=P[p]();I[p]&&I[p]();document.querySelectorAll('aside button').forEach(b=>b.classList.toggle('on',b.dataset.k==p));scrollTo(0,0)}
+const low=()=>S.m.filter(m=>bal(m.id)<=+m.min);
+const stMon=()=>act().filter(x=>x.d.startsWith(ym0()));
+// ---------- الرئيسية
+P.dash=()=>{const mo=stMon(),lw=low(),oc=S.c.filter(x=>x.st!='مُرجعة');
+ const ms=[...Array(6)].map((_,i)=>{const d=new Date();d.setMonth(d.getMonth()-5+i,1);return d.toISOString().slice(0,7)});
+ const dat=ms.map(m=>[m,act().filter(x=>x.ty=='وارد'&&x.d.startsWith(m)).length,act().filter(x=>x.ty=='صادر'&&x.d.startsWith(m)).length]);const mx=Math.max(1,...dat.map(d=>Math.max(d[1],d[2])));
+ const last=[...S.t].sort((a,b)=>b.ts-a.ts).slice(0,6);
+ return `<div class=hd><h2>الرئيسية</h2><div><button class=b onclick="go('moves');addMove()">+ حركة جديدة</button> <button class="b g" onclick="go('mats');addMat()">+ مادة</button> <button class="b g" onclick="go('cust');addCust()">+ عهدة</button></div></div>
+ <div class=cards><div class=card><b>${S.m.length}</b><span>المواد المسجلة</span></div><div class=card><b>${mo.filter(x=>x.ty=='وارد').length}</b><span>وارد هذا الشهر</span></div><div class=card><b>${mo.filter(x=>x.ty=='صادر').length}</b><span>صادر هذا الشهر</span></div><div class=card><b>${oc.length}</b><span>عهد غير مُرجعة</span></div><div class=card><b style="color:${lw.length?'var(--wn)':'inherit'}">${lw.length}</b><span>تنبيهات نقص المخزون</span></div></div>
+ <div class=two><div class=pn><h3>تنبيهات نقص المخزون</h3>${lw.length?lw.map(m=>`<div>⚠️ ${esc(m.name)} — المتبقي ${num(bal(m.id))} ${esc(m.unit)} (الحد ${num(m.min)})</div>`).join(''):'لا توجد مواد تحت الحد الأدنى'}</div>
+ <div class=pn><h3>الحركات في آخر ٦ أشهر</h3><div class=bars>${dat.map(d=>`<div><i style="height:${d[1]/mx*90}px;background:var(--ac)"></i><i style="height:${d[2]/mx*90}px;background:var(--wn)"></i><br>${d[0].slice(5)}</div>`).join('')}</div><small class=in>■ وارد</small> <small class=out>■ صادر</small></div></div>
+ <h3>آخر الحركات</h3>${tbl(['رقم','المادة','النوع','الكمية','التاريخ'],last.map(x=>[[x.id,esc(mat(x.mid)?.name),x.ty,num(x.q),x.d],x.st=='ملغاة'?'x':'']))}
+ <h3 style="margin-top:16px">ملخص المخزون الحالي</h3>${tbl(['المادة','الرصيد','الوحدة'],S.m.map(m=>[[esc(m.name),num(bal(m.id)),esc(m.unit)]]))}`};
+// ---------- حركة المواد
+P.moves=()=>`<div class=hd><h2>حركة المواد</h2><button class=b onclick=addMove()>+ حركة جديدة</button></div><div class=fl><input id=q placeholder="بحث باسم المادة" oninput=I.moves()><select id=ty onchange=I.moves()><option value="">كل الأنواع<option>وارد<option>صادر</select><input id=mo type=month onchange=I.moves()></div><div id=tb></div>`;
+I.moves=()=>{const q=$('#q').value.trim(),ty=$('#ty').value,mo=$('#mo').value;
+ const r=S.t.filter(x=>(!q||(mat(x.mid)?.name||'').includes(q))&&(!ty||x.ty==ty)&&(!mo||x.d.startsWith(mo))).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id);
+ $('#tb').innerHTML=tbl(['رقم','المادة','النوع','الكمية','الوحدة','التاريخ','ملاحظات',''],r.map(x=>{const m=mat(x.mid)||{};return[[x.id,esc(m.name),`<span class="tag ${x.ty=='وارد'?'in':'out'}">${x.ty}</span>`,num(x.q),esc(m.unit),x.d,`<span class=w>${esc(x.nt)}${x.st=='ملغاة'?' (ملغاة: '+esc(x.why)+')':''}</span>`,x.st=='ملغاة'?`<button class="b g s" onclick=hist(${x.id})>السجل</button>`:`<button class="b g s" onclick=editMove(${x.id})>تعديل</button> <button class="b g s" onclick=hist(${x.id})>السجل</button> <button class="b g s" onclick=cancelMove(${x.id})>إلغاء</button>`],x.st=='ملغاة'?'x':'']}))};
+const MF=(ms)=>[['mid','المادة','select',ms,1],['ty','النوع','select',['وارد','صادر']],['q','الكمية','number',,1],['d','التاريخ','date',,1],['nt','ملاحظات','textarea']];
+const mvSave=old=>async o=>{const q=+o.q;if(!(q>0))return'الكمية يجب أن تكون أكبر من صفر';const m=mat(o.mid||old.mid);if(o.d<m.da)return'التاريخ قبل تاريخ إضافة المادة ('+m.da+')';
+ const n={...(old||{}),mid:m.id,ty:o.ty,q,d:o.d,nt:o.nt,st:'نشطة',ts:old?.ts||Date.now()};
+ if(!old&&S.t.some(x=>x.mid==n.mid&&x.ty==n.ty&&x.q==q&&x.d==n.d&&x.nt==n.nt&&Date.now()-x.ts<10000))return'هذه الحركة سُجلت للتو، لا يمكن تكرارها';
+ if(old)n.h=[...(old.h||[]),{at:new Date().toLocaleString('ar'),was:`${old.ty} ${old.q} بتاريخ ${old.d}${old.nt?' — '+old.nt:''}`}];
+ if(!ok(m.id,S.t.filter(x=>x.id!=old?.id).concat({...n,id:old?.id||1e12}),m.open))return'الكمية تتجاوز الرصيد المتاح في هذا التاريخ أو تجعل رصيدًا لاحقًا سالبًا';await put('moves',n)};
+function addMove(){if(!S.m.length)return toast('أضف مادة أولًا من صفحة المواد المخزنة',1);form('حركة جديدة',MF(S.m.map(m=>[m.id,`${m.name} (${m.unit}) — الرصيد ${num(bal(m.id))}`])),{d:today(),ty:'وارد'},mvSave())}
+function editMove(id){const x=S.t.find(t=>t.id==id),m=mat(x.mid);form('تعديل الحركة رقم '+id,MF([[m.id,m.name]]),x,mvSave(x))}
+function cancelMove(id){const x=S.t.find(t=>t.id==id);form('إلغاء الحركة رقم '+id+' (تبقى في السجل)',[['why','سبب الإلغاء','text',,1]],{},async o=>{if(!ok(x.mid,S.t.map(t=>t.id==id?{...t,st:'ملغاة'}:t),mat(x.mid).open))return'لا يمكن إلغاء هذه الحركة لأنها تجعل رصيدًا لاحقًا سالبًا';await put('moves',{...x,st:'ملغاة',why:o.why,h:[...(x.h||[]),{at:new Date().toLocaleString('ar'),was:'إلغاء: '+o.why}]})})}
+function hist(id){const x=S.t.find(t=>t.id==id);dlg(`<h3>سجل الحركة رقم ${id}</h3><p>أُنشئت: ${new Date(x.ts).toLocaleString('ar')}</p>${(x.h||[]).length?(x.h).map(h=>`<p>${h.at}<br>القيمة السابقة: ${esc(h.was)}</p>`).join(''):'<p>لا توجد تعديلات</p>'}<button class="b g" onclick=cls()>إغلاق</button>`)}
+// ---------- المواد
+P.mats=()=>`<div class=hd><h2>المواد المخزنة</h2><button class=b onclick=addMat()>+ إضافة مادة</button></div><div class=fl><input id=q placeholder="بحث بالاسم أو الرمز" oninput=I.mats()></div><div id=tb></div>`;
+I.mats=()=>{const q=$('#q').value.trim();$('#tb').innerHTML=tbl(['المادة','الرمز','الكمية الحالية','الوحدة','حد التنبيه','تاريخ الإضافة',''],S.m.filter(m=>!q||m.name.includes(q)||m.code.includes(q)).map(m=>{const b=bal(m.id),l=b<=+m.min;return[[esc(m.name),esc(m.code),num(b)+(l?' ⚠️':''),esc(m.unit),num(m.min),m.da,`<button class="b g s" onclick=matInfo(${m.id})>تفاصيل</button> <button class="b g s" onclick=editMat(${m.id})>تعديل</button>`],l?'low':'']}))};
+const MTF=[['name','اسم المادة','text',,1],['code','رمز المادة','text',,1],['unit','وحدة القياس','text',,1],['open','الرصيد الافتتاحي','number'],['min','حد التنبيه (أدنى كمية)','number'],['da','تاريخ الإضافة','date',,1]];
+const mtSave=old=>async o=>{const code=o.code.trim();if(S.m.some(x=>x.code==code&&x.id!=old?.id))return'رمز المادة مستخدم من قبل';
+ const n={...(old||{}),name:o.name.trim(),code,unit:o.unit.trim(),open:+o.open||0,min:+o.min||0,da:o.da};
+ if(old){if(S.t.some(x=>x.mid==old.id&&x.d<n.da))return'توجد حركات قبل تاريخ الإضافة هذا';if(!ok(old.id,S.t,n.open))return'هذا الرصيد الافتتاحي يجعل رصيدًا سابقًا سالبًا'}await put('materials',n)};
+const addMat=()=>form('إضافة مادة',MTF,{open:0,min:0,da:today()},mtSave());
+const editMat=id=>{const m=mat(id);form('تعديل المادة',MTF,m,mtSave(m))};
+function matInfo(id){const m=mat(id),a=act().filter(x=>x.mid==id),s=t=>a.filter(x=>x.ty==t).reduce((p,x)=>p+x.q,0);dlg(`<h3>${esc(m.name)}</h3><p>الرمز: ${esc(m.code)}<br>الرصيد الافتتاحي: ${num(m.open)} ${esc(m.unit)}<br>إجمالي الوارد: ${num(s('وارد'))}<br>إجمالي الصادر: ${num(s('صادر'))}<br><b>الرصيد الحالي: ${num(bal(id))} ${esc(m.unit)}</b><br>حد التنبيه: ${num(m.min)}<br>تاريخ الإضافة: ${m.da}</p><h3>آخر الحركات</h3>${a.sort((x,y)=>y.d.localeCompare(x.d)).slice(0,8).map(x=>`<div>${x.d} — ${x.ty} ${num(x.q)}</div>`).join('')||'لا توجد حركات'}<br><button class="b g" onclick=cls()>إغلاق</button>`)}
+// ---------- الأمانات والعهد
+const CS=['نشطة','مُرجعة','معلّقة'];
+P.cust=()=>`<div class=hd><h2>الأمانات والعهد</h2><button class=b onclick=addCust()>+ سجل جديد</button></div><div class=fl><input id=q placeholder="بحث باسم الموظف" oninput=I.cust()><select id=st onchange=I.cust()><option value="">كل الحالات${CS.map(s=>`<option>${s}`).join('')}<option value=out>غير المُرجعة فقط</select></div><div id=tb></div>`;
+I.cust=()=>{const q=$('#q').value.trim(),s=$('#st').value;$('#tb').innerHTML=tbl(['رقم','الشخص','الوصف','الكمية/القيمة','التسليم','الإرجاع المتوقع','الإرجاع الفعلي','الحالة','ملاحظات',''],S.c.filter(x=>(!q||x.who.includes(q))&&(!s||(s=='out'?x.st!='مُرجعة':x.st==s))).sort((a,b)=>b.id-a.id).map(x=>{const late=x.st!='مُرجعة'&&x.ex&&x.ex<today();return[[x.id,esc(x.who),`<span class=w>${esc(x.item)}</span>`,esc(x.qv),x.dd,x.ex||'—',x.rt||'—',`<span class=tag>${x.st}</span>${late?' متأخرة':''}`,`<span class=w>${esc(x.nt)}</span>`,`<button class="b g s" onclick=editCust(${x.id})>تعديل</button>`],late?'late':'']}))};
+const CF=[['who','اسم الموظف/الشخص','text',,1],['item','وصف العهدة أو الأمانة','textarea',,1],['qv','الكمية أو القيمة','text',,1],['dd','تاريخ التسليم','date',,1],['ex','تاريخ الإرجاع المتوقع','date'],['rt','تاريخ الإرجاع الفعلي','date'],['st','الحالة','select',CS],['nt','ملاحظات','textarea']];
+const cuSave=old=>async o=>{const n={...(old||{}),...o};if(n.rt)n.st='مُرجعة';else if(n.st=='مُرجعة')n.rt=today();if(n.rt&&n.rt<n.dd)return'تاريخ الإرجاع قبل تاريخ التسليم';if(n.ex&&n.ex<n.dd)return'الإرجاع المتوقع قبل التسليم';await put('custody',n)};
+const addCust=()=>form('سجل عهدة/أمانة جديد',CF,{dd:today(),st:'نشطة'},cuSave());
+const editCust=id=>{const x=S.c.find(c=>c.id==id);form('تعديل السجل رقم '+id,CF,x,cuSave(x))};
+// ---------- الملاحظات
+const NC=['عام','مخزون','صيانة','أمان','أخرى'];
+P.notes=()=>`<div class=hd><h2>الملاحظات</h2><button class=b onclick=addNote()>+ ملاحظة</button></div><div class=fl><input id=q placeholder="بحث" oninput=I.notes()><select id=ct onchange=I.notes()><option value="">كل التصنيفات${NC.map(s=>`<option>${s}`).join('')}</select><input id=dt type=date onchange=I.notes()></div><div id=tb></div>`;
+I.notes=()=>{const q=$('#q').value.trim(),c=$('#ct').value,d=$('#dt').value;$('#tb').innerHTML=tbl(['التاريخ','العنوان','التفاصيل','المسؤول','التصنيف','الحالة',''],S.n.filter(x=>(!q||x.title.includes(q)||x.body.includes(q))&&(!c||x.cat==c)&&(!d||x.d==d)).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id).map(x=>[[x.d,esc(x.title),`<span class=w>${esc(x.body)}</span>`,esc(x.who),x.cat,x.st,`<button class="b g s" onclick=editNote(${x.id})>تعديل</button> <button class="b g s" onclick=delNote(${x.id})>حذف</button>`]]))};
+const NF=[['title','عنوان الملاحظة','text',,1],['body','تفاصيل الملاحظة','textarea',,1],['d','التاريخ','date',,1],['who','المسؤول','text'],['cat','التصنيف','select',NC],['st','الحالة','select',['مفتوحة','قيد المتابعة','مغلقة']]];
+const nSave=old=>async o=>{await put('notes',{...(old||{}),...o})};
+const addNote=()=>form('ملاحظة جديدة',NF,{d:today()},nSave());
+const editNote=id=>{const x=S.n.find(n=>n.id==id);form('تعديل الملاحظة',NF,x,nSave(x))};
+const delNote=id=>ask('هل تريد حذف هذه الملاحظة نهائيًا؟',()=>del('notes',id));
+// ---------- التقارير
+P.rep=()=>`<div class=hd><h2>التقارير الشهرية</h2></div><div class=fl><input id=rm type=month value="${ym0()}"><button class=b onclick=genRep()>إنشاء التقرير</button><button class="b g" onclick=cpRep()>نسخ النص</button><button class="b g" onclick=print()>طباعة / PDF</button></div>
+<div class=pn np><b>التقارير المحفوظة:</b> ${S.r.sort((a,b)=>b.ym.localeCompare(a.ym)).map(r=>`<button class="b g s" onclick="showRep('${r.ym}')">${r.ym}</button>`).join(' ')||'لا يوجد بعد'}</div><div id=rp>اختر الشهر ثم اضغط «إنشاء التقرير»</div>`;
+const nx=ym=>{const[y,m]=ym.split('-').map(Number);return m==12?`${y+1}-01-01`:`${y}-${String(m+1).padStart(2,'0')}-01`};
+function mkRep(ym){const s=ym+'-01',e=nx(ym),
+ rows=S.m.filter(m=>m.da<e).map(m=>{const mv=act().filter(x=>x.mid==m.id&&x.d>=s&&x.d<e),o=m.da<s?bal(m.id,s):0,i=mv.filter(x=>x.ty=='وارد').reduce((a,x)=>a+x.q,0)+(m.da>=s?+m.open:0),u=mv.filter(x=>x.ty=='صادر').reduce((a,x)=>a+x.q,0);return{m,o,i,u,c:o+i-u}}),
+ T=k=>rows.reduce((a,r)=>a+r[k],0),cu=S.c.filter(x=>x.dd<e),ou=cu.filter(x=>x.st!='مُرجعة'&&(!x.rt||x.rt>=e)||x.st!='مُرجعة'&&x.dd<e),nt=S.n.filter(x=>x.d>=s&&x.d<e),lw=rows.filter(r=>r.c<=+r.m.min);
+ return `<h2>تقرير المخزن لشهر ${ym}</h2><p>الفترة: من ${s} إلى ${new Date(new Date(e)-864e5).toISOString().slice(0,10)}<br>أُنشئ في: ${new Date().toLocaleString('ar')}</p>
+<h3>ملخص الأرصدة</h3><p>الرصيد الافتتاحي: ${num(T('o'))}<br>إجمالي الوارد: ${num(T('i'))}<br>إجمالي الصادر: ${num(T('u'))}<br>الرصيد الختامي: ${num(T('c'))}<br><small>(المجاميع جمع كميات؛ قد تختلف وحدات القياس بين المواد)</small></p>
+<h3>تفصيل المواد</h3>${tbl(['المادة','الرمز','الافتتاحي','وارد','صادر','الختامي','الوحدة'],rows.map(r=>[[esc(r.m.name),esc(r.m.code),num(r.o),num(r.i),num(r.u),num(r.c),esc(r.m.unit)]]))}
+<h3>ملخص الأمانات والعهد</h3><p>سُلّمت خلال الشهر: ${cu.filter(x=>x.dd>=s).length}<br>أُرجعت خلال الشهر: ${cu.filter(x=>x.rt>=s&&x.rt<e).length}<br>غير مُرجعة حتى نهاية الشهر: ${ou.length}</p>
+${ou.length?ou.map(x=>`<div>• ${esc(x.who)} — ${esc(x.item)} (${esc(x.qv)}) منذ ${x.dd}</div>`).join(''):'لا توجد عهد معلقة'}
+<h3>الملاحظات المهمة</h3>${nt.length?nt.map(x=>`<div>• ${x.d} — ${esc(x.title)}: ${esc(x.body)} (${x.cat}، ${x.st})</div>`).join(''):'لا توجد ملاحظات'}
+<h3>تحذيرات نقص المخزون</h3>${lw.length?lw.map(r=>`<div>⚠️ ${esc(r.m.name)}: ${num(r.c)} ${esc(r.m.unit)} (الحد ${num(r.m.min)})</div>`).join(''):'لا توجد تحذيرات'}`}
+async function genRep(){const ym=$('#rm').value;if(!ym)return toast('اختر الشهر',1);const html=mkRep(ym);$('#rp').innerHTML=html;const ex=S.r.find(r=>r.ym==ym),o={ym,html,at:Date.now()};if(ex)o.id=ex.id;await put('reports',o);await load();toast('تم إنشاء التقرير وحفظ نسخة منه')}
+const showRep=ym=>{$('#rm').value=ym;$('#rp').innerHTML=S.r.find(r=>r.ym==ym).html};
+function cpRep(){const t=$('#rp').innerText;navigator.clipboard?.writeText(t).then(()=>toast('تم نسخ التقرير')).catch(fb);function fb(){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();toast('تم نسخ التقرير')}}
+$('#md').onclick=e=>{if(e.target.id=='md')cls()};
+(async()=>{try{DB=await open();await load();go('dash')}catch(e){$('#pg').textContent='تعذر فتح قاعدة البيانات: '+e.message}})();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
